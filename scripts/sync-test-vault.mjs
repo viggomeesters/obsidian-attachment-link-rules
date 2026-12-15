@@ -5,10 +5,16 @@ import path from "node:path";
 
 const PLUGIN_ID = "attachment-link-rules";
 const TEST_VAULT_NAME = "obsidian-test-vault";
-const DEFAULT_TARGET = `/mnt/c/Users/viggo/github/${TEST_VAULT_NAME}/.obsidian/plugins/${PLUGIN_ID}`;
+const PLUGIN_FOLDER = `${TEST_VAULT_NAME}/.obsidian/plugins/${PLUGIN_ID}`;
 const ARTIFACTS = ["main.js", "manifest.json", "styles.css"];
 const args = parseArgs(process.argv.slice(2));
-const target = path.resolve(String(args.target ?? DEFAULT_TARGET));
+if (!args.target) {
+  console.error(
+    `No target given. Pass the plugin folder of your test vault:\n  npm run sync:test-vault -- --target /path/to/${PLUGIN_FOLDER}`,
+  );
+  process.exit(1);
+}
+const target = path.resolve(String(args.target));
 const dryRun = Boolean(args["dry-run"]);
 
 await assertSafeTarget(target);
@@ -38,10 +44,23 @@ function parseArgs(values) {
 
 async function assertSafeTarget(targetPath) {
   const normalized = targetPath.replaceAll("\\", "/").toLowerCase();
-  if (normalized.includes("syncthing/vault")) throw new Error(`Refusing main vault target: ${targetPath}`);
-  if (!normalized.endsWith(`/${TEST_VAULT_NAME}/.obsidian/plugins/${PLUGIN_ID}`)) {
-    throw new Error(`Refusing unsafe target: ${targetPath}`);
+  if (!normalized.endsWith(`/${PLUGIN_FOLDER}`)) {
+    throw new Error(`Refusing unsafe target. Expected a path ending in ${PLUGIN_FOLDER}, got: ${targetPath}`);
   }
-  const vaultRoot = targetPath.slice(0, targetPath.indexOf(TEST_VAULT_NAME) + TEST_VAULT_NAME.length);
+  const vaultRoot = path.resolve(targetPath, "../../..");
+  await assertNotInsideAnotherVault(vaultRoot, targetPath);
   if (!(await fs.stat(vaultRoot).catch(() => null))?.isDirectory()) throw new Error(`Test vault not found: ${vaultRoot}`);
+}
+
+async function assertNotInsideAnotherVault(vaultRoot, targetPath) {
+  let dir = path.dirname(vaultRoot);
+  for (;;) {
+    const config = await fs.stat(path.join(dir, ".obsidian")).catch(() => null);
+    if (config?.isDirectory()) {
+      throw new Error(`Refusing a target inside another vault (${dir}): ${targetPath}`);
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) return;
+    dir = parent;
+  }
 }
