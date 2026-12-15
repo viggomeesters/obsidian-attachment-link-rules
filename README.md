@@ -91,7 +91,7 @@ npm run smoke:test-vault -- --vault /absolute/path/to/obsidian-test-vault --repo
 
 `npm run check` runs the complete local source and Community preflight. GitHub Actions are intentionally not required; the repository's deterministic gate is documented in [Local validation](docs/local-validation.md). Current Community scorecard findings and their disposition are recorded in [Community scorecard notes](docs/community-scorecard.md).
 
-The test-vault sync requires an explicit `obsidian-test-vault` plugin folder and refuses the main Syncthing vault. The runtime smoke uses the Obsidian CLI and an explicitly marked test vault; it preserves settings and the active note. See [local validation](docs/local-validation.md).
+The test-vault sync requires an explicit `obsidian-test-vault` plugin folder and refuses a test vault that sits inside another vault. The runtime smoke uses the Obsidian CLI and an explicitly marked test vault; it preserves settings and the active note. See [local validation](docs/local-validation.md).
 
 ## Privacy and security
 
