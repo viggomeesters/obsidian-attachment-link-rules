@@ -23,7 +23,7 @@
     "sync:test-vault": "node scripts/sync-test-vault.mjs",
     "smoke:test-vault": "node scripts/smoke-test-vault.mjs",
     "community:check": "node scripts/community-check.mjs",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run community:check",
+    "check": "sh scripts/check.sh",
     "version": "node version-bump.mjs && git add manifest.json versions.json"
   },
   "devDependencies": {
