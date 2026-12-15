@@ -48,6 +48,9 @@ async function assertSafeTarget(targetPath) {
     throw new Error(`Refusing unsafe target. Expected a path ending in ${PLUGIN_FOLDER}, got: ${targetPath}`);
   }
   const vaultRoot = path.resolve(targetPath, "../../..");
+  if (path.basename(vaultRoot).toLowerCase() !== TEST_VAULT_NAME) {
+    throw new Error(`Refusing unsafe target. Expected a path ending in ${PLUGIN_FOLDER}, got: ${targetPath}`);
+  }
   await assertNotInsideAnotherVault(vaultRoot, targetPath);
   if (!(await fs.stat(vaultRoot).catch(() => null))?.isDirectory()) throw new Error(`Test vault not found: ${vaultRoot}`);
 }
