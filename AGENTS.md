@@ -1,10 +1,10 @@
 # Repository workflow
 
-Use GitHub Issue → branch → PR → local validation and appropriate independent review → merge. Keep the Issue's requested outcome and scope, preserve unrelated changes, and close it from the observed result. No `.go` state, stack bootstrap, claims, campaigns or replacement workflow engine. The retired Go gateways no longer apply (Viggo, 12 November 2026). Existing product, safety and publication boundaries remain binding. No GitHub Actions. The local gate is `./scripts/check.sh` (also `npm run check` and the pre-push hook in `.githooks/`).
+Use GitHub Issue → branch → PR → local validation and appropriate independent review → merge. Keep the Issue's requested outcome and scope, preserve unrelated changes, and close it from the observed result. No `.go` state, stack bootstrap, claims, campaigns or replacement workflow engine. The retired Go gateways no longer apply. Existing product, safety and publication boundaries remain binding. No GitHub Actions. The local gate is `./scripts/check.sh` (also `npm run check` and the pre-push hook in `.githooks/`).
 
 # Repository-local Go workflow
 
-This is the public starter for the new JSON-first `.go/` workflow. Inside a repository created from this template, `.go/` is the source of truth; do not require `.go-workflow/config.yaml` and do not route through the legacy Life OS pipeline.
+This is the public starter for the new JSON-first `.go/` workflow. Inside a repository created from this template, `.go/` is the source of truth; do not require `.go-workflow/config.yaml` and do not route through the legacy pipeline.
 
 `Go` is the single public repository-work command. `Go plan`, `Go T123`, and
 `Go loop 2h` are modifiers; stack commands such as `auto`, `go-loop`, task
